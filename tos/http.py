@@ -63,8 +63,9 @@ class Response(object):
                     content_list.append(chunk)
             content = b''.join(content_list)
 
+            self.offset += len(content)
             self._all_read = True
-            if self.content_length and len(content) != self.content_length:
+            if self.content_length and self.offset != self.content_length:
                 raise exceptions.TosClientError('IO Content not equal content-length')
             return content
         else:
