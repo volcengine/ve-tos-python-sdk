@@ -32,7 +32,7 @@ from .checkpoint import (CheckPointStore, _BreakpointDownloader,
                          _BreakpointUploader, _BreakpointResumableCopyObject)
 from .safe_map import SafeMapFIFO
 from .client import _make_virtual_host_url, _make_virtual_host_uri, _get_virtual_host, _get_host, _get_scheme
-from .consts import (GMT_DATE_FORMAT, SLEEP_BASE_TIME, UNSIGNED_PAYLOAD,
+from .consts import (SLEEP_BASE_TIME, UNSIGNED_PAYLOAD,
                      WHITE_LIST_FUNCTION, CALLBACK_FUNCTION, BUCKET_TYPE_FNS, BUCKET_TYPE_HNS)
 from .credential import StaticCredentialsProvider
 from .enum import (ACLType, AzRedundancyType, DataTransferType, HttpMethodType,
@@ -165,7 +165,7 @@ def _get_copy_object_headers(ACL, CacheControl, ContentDisposition, ContentEncod
     if ContentType:
         headers['content-type'] = ContentType
     if Expires:
-        headers['expires'] = Expires.strftime(GMT_DATE_FORMAT)
+        headers['expires'] = utils.format_http_date(Expires)
     if ACL:
         headers['x-tos-acl'] = ACL.value
     if GrantFullControl:
@@ -179,11 +179,11 @@ def _get_copy_object_headers(ACL, CacheControl, ContentDisposition, ContentEncod
     if CopySourceIfMatch:
         headers['x-tos-copy-source-if-match'] = CopySourceIfMatch
     if CopySourceIfModifiedSince:
-        headers['x-tos-copy-source-if-modified-since'] = CopySourceIfModifiedSince.strftime(GMT_DATE_FORMAT)
+        headers['x-tos-copy-source-if-modified-since'] = utils.format_http_date(CopySourceIfModifiedSince)
     if CopySourceIfNoneMatch:
         headers['x-tos-copy-source-if-none-match'] = CopySourceIfNoneMatch
     if CopySourceIfUnmodifiedSince:
-        headers['x-tos-copy-source-if-unmodified-since'] = CopySourceIfUnmodifiedSince.strftime(GMT_DATE_FORMAT)
+        headers['x-tos-copy-source-if-unmodified-since'] = utils.format_http_date(CopySourceIfUnmodifiedSince)
     if SSECustomerAlgorithm:
         headers['x-tos-copy-source-server-side-encryption-customer-algorithm'] = SSECustomerAlgorithm
     if SSECustomerKey:
@@ -335,11 +335,11 @@ def _get_upload_part_copy_headers(CopySource, CopySourceIfMatch, CopySourceIfMod
     if CopySourceIfMatch:
         headers['x-tos-copy-source-if-match'] = CopySourceIfMatch
     if CopySourceIfModifiedSince:
-        headers['x-tos-copy-source-if-modified-since'] = CopySourceIfModifiedSince.strftime(GMT_DATE_FORMAT)
+        headers['x-tos-copy-source-if-modified-since'] = utils.format_http_date(CopySourceIfModifiedSince)
     if CopySourceIfNoneMatch:
         headers['x-tos-copy-source-if-none-match'] = CopySourceIfNoneMatch
     if CopySourceIfUnmodifiedSince:
-        headers['x-tos-copy-source-if-unmodified-since'] = CopySourceIfUnmodifiedSince.strftime(GMT_DATE_FORMAT)
+        headers['x-tos-copy-source-if-unmodified-since'] = utils.format_http_date(CopySourceIfUnmodifiedSince)
     if CopySourceRange:
         headers['x-tos-copy-source-range'] = CopySourceRange
 
@@ -401,7 +401,7 @@ def _get_put_object_headers(recognize_content_type, ACL, CacheControl, ContentDi
     elif recognize_content_type:
         headers['content-type'] = get_content_type(Key)
     if Expires:
-        headers['expires'] = Expires.strftime(GMT_DATE_FORMAT)
+        headers['expires'] = utils.format_http_date(Expires)
     if SSECustomerAlgorithm:
         headers['x-tos-server-side-encryption-customer-algorithm'] = SSECustomerAlgorithm
     if SSECustomerKey:
@@ -441,11 +441,11 @@ def _get_object_headers(IfMatch, IfModifiedSince, IfNoneMatch, IfUnmodifiedSince
     if IfMatch:
         headers['If-Match'] = IfMatch
     if IfModifiedSince:
-        headers['If-Modified-Since'] = IfModifiedSince.strftime(GMT_DATE_FORMAT)
+        headers['If-Modified-Since'] = utils.format_http_date(IfModifiedSince)
     if IfNoneMatch:
         headers['If-None-Match'] = IfNoneMatch
     if IfUnmodifiedSince:
-        headers['If-Unmodified-Since'] = IfUnmodifiedSince.strftime(GMT_DATE_FORMAT)
+        headers['If-Unmodified-Since'] = utils.format_http_date(IfUnmodifiedSince)
     if SSECustomerAlgorithm:
         headers['x-tos-server-side-encryption-customer-algorithm'] = SSECustomerAlgorithm
     if SSECustomerKey:
@@ -479,7 +479,7 @@ def _get_object_params(ResponseCacheControl, ResponseContentDisposition, Respons
     if ResponseContentType:
         params['response-content-type'] = ResponseContentType
     if ResponseExpires:
-        params['response-expires'] = ResponseExpires.strftime(GMT_DATE_FORMAT)
+        params['response-expires'] = utils.format_http_date(ResponseExpires)
     if Process:
         params['x-tos-process'] = Process
     if SaveAsBucket:
@@ -528,7 +528,7 @@ def _get_modify_object_headers_params(recognize_content_type, acl, cache_control
     elif recognize_content_type:
         headers['content-type'] = get_content_type(key)
     if expires:
-        headers["expires"] = expires.strftime(GMT_DATE_FORMAT)
+        headers["expires"] = utils.format_http_date(expires)
     if website_redirect_location:
         headers['x-tos-website-redirect-location'] = website_redirect_location
     if storage_class:
@@ -577,7 +577,7 @@ def _get_append_object_headers_params(recognize_content_type, ACL, CacheControl,
     elif recognize_content_type:
         headers['content-type'] = get_content_type(Key)
     if Expires:
-        headers['expires'] = Expires.strftime(GMT_DATE_FORMAT)
+        headers['expires'] = utils.format_http_date(Expires)
     if WebsiteRedirectLocation:
         headers['x-tos-website-redirect-location'] = WebsiteRedirectLocation
     if StorageClass:
@@ -629,7 +629,7 @@ def _get_create_multipart_upload_headers(recognize_content_type, ACL, CacheContr
     elif recognize_content_type:
         headers['content-type'] = get_content_type(Key)
     if Expires:
-        headers['expires'] = Expires.strftime(GMT_DATE_FORMAT)
+        headers['expires'] = utils.format_http_date(Expires)
     if SSECustomerAlgorithm:
         headers['x-tos-server-side-encryption-customer-algorithm'] = SSECustomerAlgorithm
     if SSECustomerKey:
@@ -673,7 +673,7 @@ def _get_set_object_meta_headers(recognize_content_type, cache_control, content_
     elif recognize_content_type:
         headers['content-type'] = get_content_type(key)
     if expires:
-        headers['expires'] = expires.strftime(GMT_DATE_FORMAT)
+        headers['expires'] = utils.format_http_date(expires)
     return headers
 
 
