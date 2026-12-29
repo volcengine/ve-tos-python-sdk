@@ -10,6 +10,7 @@ import sys
 import threading
 import time
 import urllib.parse
+from email.utils import format_datetime
 from hashlib import sha256
 from io import StringIO
 from urllib.parse import unquote_to_bytes, quote
@@ -86,6 +87,15 @@ def to_str(data):
 
 def parse_modify_time_to_utc_datetime(value):
     return datetime.datetime.strptime(value, LAST_MODIFY_TIME_DATE_FORMAT).replace(tzinfo=pytz.utc)
+
+
+def format_http_date(value):
+    # Naive values historically represent UTC, independent of the host timezone.
+    if value.utcoffset() is None:
+        value = value.replace(tzinfo=datetime.timezone.utc)
+    else:
+        value = value.astimezone(datetime.timezone.utc)
+    return format_datetime(value, usegmt=True)
 
 
 def parse_gmt_time_to_utc_datetime(value):

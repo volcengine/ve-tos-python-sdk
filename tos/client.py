@@ -13,7 +13,7 @@ from requests.structures import CaseInsensitiveDict
 
 from . import __version__
 from . import exceptions
-from .consts import (CONNECT_TIMEOUT, GMT_DATE_FORMAT)
+from .consts import CONNECT_TIMEOUT
 from .convertor import (convert_complete_multipart_upload_result,
                         convert_copy_object_result,
                         convert_create_multipart_upload_result,
@@ -29,7 +29,7 @@ from .log import get_logger
 from .models import (AppendObjectResult, CreateBucketResult, GetObjectResult,
                      HeadBucketResult, HeadObjectResult, PutObjectResult,
                      RequestResult)
-from .utils import get_content_type, get_value, to_bytes, to_str, _format_endpoint, _get_host, _get_scheme, _if_map, \
+from .utils import format_http_date, get_content_type, get_value, to_bytes, to_str, _format_endpoint, _get_host, _get_scheme, _if_map, \
     _make_virtual_host_uri, _get_virtual_host, _make_virtual_host_url, _cal_content_sha256,_get_control_endpoint,\
     _make_control_host_url
 
@@ -364,7 +364,7 @@ class TosClient():
             headers['content-type'] = get_content_type(Key)
 
         if Expires:
-            headers['expires'] = Expires.strftime(GMT_DATE_FORMAT)
+            headers['expires'] = format_http_date(Expires)
 
         if SSECustomerAlgorithm:
             headers['x-tos-server-side-encryption-customer-algorithm'] = SSECustomerAlgorithm
@@ -432,11 +432,11 @@ class TosClient():
         if CopySourceIfMatch:
             headers['x-tos-copy-source-if-match'] = CopySourceIfMatch
         if CopySourceIfModifiedSince:
-            headers['x-tos-copy-source-if-modified-since'] = CopySourceIfModifiedSince.strftime(GMT_DATE_FORMAT)
+            headers['x-tos-copy-source-if-modified-since'] = format_http_date(CopySourceIfModifiedSince)
         if CopySourceIfNoneMatch:
             headers['x-tos-copy-source-if-none-match'] = CopySourceIfNoneMatch
         if CopySourceIfUnmodifiedSince:
-            headers['x-tos-copy-source-if-unmodified-since'] = CopySourceIfUnmodifiedSince.strftime(GMT_DATE_FORMAT)
+            headers['x-tos-copy-source-if-unmodified-since'] = format_http_date(CopySourceIfUnmodifiedSince)
 
         if CopySourceRange:
             headers['x-tos-copy-source-range'] = CopySourceRange
@@ -541,7 +541,7 @@ class TosClient():
             headers['content-type'] = get_content_type(Key)
 
         if Expires:
-            headers['expires'] = Expires.strftime(GMT_DATE_FORMAT)
+            headers['expires'] = format_http_date(Expires)
 
         if SSECustomerAlgorithm:
             headers['x-tos-server-side-encryption-customer-algorithm'] = SSECustomerAlgorithm
@@ -590,11 +590,11 @@ class TosClient():
         if IfMatch:
             headers['If-Match'] = IfMatch
         if IfModifiedSince:
-            headers['If-Modified-Since'] = IfModifiedSince.strftime(GMT_DATE_FORMAT)
+            headers['If-Modified-Since'] = format_http_date(IfModifiedSince)
         if IfNoneMatch:
             headers['If-None-Match'] = IfNoneMatch
         if IfUnmodifiedSince:
-            headers['If-Unmodified-Since'] = IfUnmodifiedSince.strftime(GMT_DATE_FORMAT)
+            headers['If-Unmodified-Since'] = format_http_date(IfUnmodifiedSince)
 
         if Range:
             headers['Range'] = Range
@@ -620,7 +620,7 @@ class TosClient():
         if ResponseContentType:
             params['response-content-type'] = ResponseContentType
         if ResponseExpires:
-            params['response-expires'] = ResponseExpires.strftime(GMT_DATE_FORMAT)
+            params['response-expires'] = format_http_date(ResponseExpires)
 
         resp = self._req(bucket=Bucket, key=Key, method='GET', headers=headers, params=params)
         get_logger().info(
@@ -654,11 +654,11 @@ class TosClient():
         if IfMatch:
             headers['If-Match'] = IfMatch
         if IfModifiedSince:
-            headers['If-Modified-Since'] = IfModifiedSince.strftime(GMT_DATE_FORMAT)
+            headers['If-Modified-Since'] = format_http_date(IfModifiedSince)
         if IfNoneMatch:
             headers['If-None-Match'] = IfNoneMatch
         if IfUnmodifiedSince:
-            headers['If-Unmodified-Since'] = IfUnmodifiedSince.strftime(GMT_DATE_FORMAT)
+            headers['If-Unmodified-Since'] = format_http_date(IfUnmodifiedSince)
         if Range:
             headers['Range'] = Range
         if SSECustomerAlgorithm:
@@ -765,7 +765,7 @@ class TosClient():
         if ContentType:
             headers['content-type'] = ContentType
         if Expires:
-            headers['expires'] = Expires.strftime(GMT_DATE_FORMAT)
+            headers['expires'] = format_http_date(Expires)
 
         if ACL:
             headers['x-tos-acl'] = ACL
@@ -781,11 +781,11 @@ class TosClient():
         if CopySourceIfMatch:
             headers['x-tos-copy-source-if-match'] = CopySourceIfMatch
         if CopySourceIfModifiedSince:
-            headers['x-tos-copy-source-if-modified-since'] = CopySourceIfModifiedSince.strftime(GMT_DATE_FORMAT)
+            headers['x-tos-copy-source-if-modified-since'] = format_http_date(CopySourceIfModifiedSince)
         if CopySourceIfNoneMatch:
             headers['x-tos-copy-source-if-none-match'] = CopySourceIfNoneMatch
         if CopySourceIfUnmodifiedSince:
-            headers['x-tos-copy-source-if-unmodified-since'] = CopySourceIfUnmodifiedSince.strftime(GMT_DATE_FORMAT)
+            headers['x-tos-copy-source-if-unmodified-since'] = format_http_date(CopySourceIfUnmodifiedSince)
 
         if SSECustomerAlgorithm:
             headers['x-tos-server-side-encryption-customer-algorithm'] = SSECustomerAlgorithm
@@ -869,7 +869,7 @@ class TosClient():
             headers['content-type'] = get_content_type(Key)
 
         if Expires:
-            headers['expires'] = Expires.strftime(GMT_DATE_FORMAT)
+            headers['expires'] = format_http_date(Expires)
 
         if SSECustomerAlgorithm:
             headers['x-tos-server-side-encryption-customer-algorithm'] = SSECustomerAlgorithm
